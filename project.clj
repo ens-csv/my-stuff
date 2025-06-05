@@ -5,9 +5,10 @@
             :url "https://www.eclipse.org/legal/epl-2.0/"}
   :dependencies [[org.clojure/clojure "1.10.0"]
                  [clj-http "3.12.3"]]
-  :main ^:skip-aot my-stuff.core
+  :main my-stuff.core
+  :aot [my-stuff.core])
   :target-path "target/%s"
-  :profiles {:uberjar {:aot :all}})
+  :profiles {:dev {:dependencies [[ring/ring-devel "1.4.0"]]}}
   :jvm-opts ["-Xmx1g"
            "-Dclojure.compiler.disable-locals-clearing=true"
            "-Dclojure.compiler.elide-meta=[:doc :file :line :added]"
